@@ -8,8 +8,8 @@ import {
   Preview,
   Tailwind,
 } from "@react-email/components";
+
 import { OrderInformation } from "./components/OrderInformation";
-import React from "react";
 
 type OrderHistoryEmailProps = {
   orders: {
@@ -25,53 +25,27 @@ type OrderHistoryEmailProps = {
   }[];
 };
 
-OrderHistoryEmail.PreviewProps = {
-  orders: [
-    {
-      id: crypto.randomUUID(),
-      createdAt: new Date(),
-      pricePaidInCents: 10000,
-      downloadVerificationId: crypto.randomUUID(),
-      product: {
-        name: "Product name",
-        description: "Some description",
-        imagePath:
-          "/products/5aba7442-e4a5-4d2e-bfa7-5bd358cdad64-02 - What Is Next.js.jpg",
-      },
-    },
-    {
-      id: crypto.randomUUID(),
-      createdAt: new Date(),
-      pricePaidInCents: 2000,
-      downloadVerificationId: crypto.randomUUID(),
-      product: {
-        name: "Product name 2",
-        description: "Some other desc",
-        imagePath:
-          "/products/db3035a5-e762-41b0-996f-d54ec730bc9c-01 - Course Introduction.jpg",
-      },
-    },
-  ],
-} satisfies OrderHistoryEmailProps;
-
 export default function OrderHistoryEmail({ orders }: OrderHistoryEmailProps) {
   return (
     <Html>
+      <Head />
       <Preview>Order History & Downloads</Preview>
+
       <Tailwind>
-        <Head />
-        <Body className="font-sans bg-white">
-          <Container className="max-w-xl">
-            <Heading>Order History</Heading>
+        <Body className="bg-white font-sans">
+          <Container className="mx-auto max-w-xl p-4">
+            <Heading className="text-2xl font-bold">Order History</Heading>
+
             {orders.map((order, index) => (
-              <React.Fragment key={order.id}>
+              <div key={order.id}>
                 <OrderInformation
                   order={order}
                   product={order.product}
                   downloadVerificationId={order.downloadVerificationId}
                 />
+
                 {index < orders.length - 1 && <Hr />}
-              </React.Fragment>
+              </div>
             ))}
           </Container>
         </Body>
@@ -79,3 +53,32 @@ export default function OrderHistoryEmail({ orders }: OrderHistoryEmailProps) {
     </Html>
   );
 }
+
+OrderHistoryEmail.PreviewProps = {
+  orders: [
+    {
+      id: "order-001",
+      createdAt: new Date(),
+      pricePaidInCents: 10000,
+      downloadVerificationId: "download-001",
+      product: {
+        name: "Product name",
+        description: "Some description",
+        imagePath:
+          "public/products/3fb536c9-4afb-489b-a665-1892da90a506-ariana.png",
+      },
+    },
+    {
+      id: "order-002",
+      createdAt: new Date(),
+      pricePaidInCents: 2000,
+      downloadVerificationId: "download-002",
+      product: {
+        name: "Product name 2",
+        description: "Some other description",
+        imagePath:
+          "/products/db3035a5-e762-41b0-996f-d54ec730bc9c-01-Course-Introduction.jpg",
+      },
+    },
+  ],
+} satisfies OrderHistoryEmailProps;
