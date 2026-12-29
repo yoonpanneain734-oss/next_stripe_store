@@ -22,7 +22,7 @@ async function getSalesData() {
 
 async function getUserData() {
   const [userCount, orderData] = await Promise.all([
-    db?.user.count(),
+    db.user.count(),
     db.order.aggregate({
       _sum: { pricePaidInCents: true },
     }),
@@ -42,6 +42,7 @@ async function getProductData() {
     db.product.count({ where: { isAvailableForPurchase: true } }),
     db.product.count({ where: { isAvailableForPurchase: false } }),
   ]);
+
   return { activeCount, inactiveCount };
 }
 
@@ -61,7 +62,9 @@ export default async function AdminDashboard() {
       />
       <DashboardCard
         title="Customers"
-        subtitle={`${formatCurrency(userData.averageValuePerUser)} Average Value`}
+        subtitle={`${formatCurrency(
+          userData.averageValuePerUser,
+        )} Average Value`}
         body={formatNumber(userData.userCount)}
       />
       <DashboardCard

@@ -1,9 +1,11 @@
+
 import { PrismaClient } from "@/app/generated/prisma/client";
 import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
+import path from "path";
 
 const prismaClientSingleton = () => {
   const adapter = new PrismaBetterSqlite3({
-    url: "file:./dev.db",
+    url: `file:${path.join(process.cwd(), "dev.db")}`,
   });
 
   return new PrismaClient({ adapter });

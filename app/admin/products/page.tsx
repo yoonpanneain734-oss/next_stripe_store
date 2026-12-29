@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { PageHeader } from "../_components/PageHeader";
 import Link from "next/link";
 import {
   Table,
@@ -21,8 +22,7 @@ import {
 import {
   ActiveToggleDropdownItem,
   DeleteDropdownItem,
-} from "./_components/ProductAction";
-import { PageHeader } from "../_components/PagerHeader";
+} from "./_components/ProductActions";
 
 export default function AdminProductsPage() {
   return (
