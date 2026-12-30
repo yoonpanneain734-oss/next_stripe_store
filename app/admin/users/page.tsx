@@ -6,41 +6,62 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+
 import db from "@/app/db/db";
 import { formatCurrency, formatNumber } from "@/lib/formatters";
 import { PageHeader } from "../_components/PageHeader";
+
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+
 import { MoreVertical } from "lucide-react";
 import { DeleteDropDownItem } from "./_components/UserActions";
+import { Suspense } from "react";
 
-function getUsers() {
-  return db.user.findMany({
+// Get customer data from database
+async function getUsers() {
+  const users = await db.user.findMany({
     select: {
       id: true,
       email: true,
-      orders: { select: { pricePaidInCents: true } },
+      orders: {
+        select: {
+          pricePaidInCents: true,
+        },
+      },
     },
-    orderBy: { createdAt: "desc" },
+    orderBy: {
+      createdAt: "desc",
+    },
   });
+
+  console.log("CUSTOMER DATA:", users);
+
+  return users;
 }
 
 export default function UsersPage() {
   return (
     <>
       <PageHeader>Customers</PageHeader>
-      <UsersTable />
+
+      <Suspense fallback={<p>Loading customers...</p>}>
+        <UsersTable />
+      </Suspense>
     </>
   );
 }
 
+// Display customers table
 async function UsersTable() {
   const users = await getUsers();
 
-  if (users.length === 0) return <p>No customers found</p>;
+  if (users.length === 0) {
+    return <p className="mt-4 text-gray-500">No customers found</p>;
+  }
 
   return (
     <Table>
@@ -54,23 +75,30 @@ async function UsersTable() {
           </TableHead>
         </TableRow>
       </TableHeader>
+
       <TableBody>
         {users.map((user) => (
           <TableRow key={user.id}>
             <TableCell>{user.email}</TableCell>
+
             <TableCell>{formatNumber(user.orders.length)}</TableCell>
+
             <TableCell>
               {formatCurrency(
-                user.orders.reduce((sum, o) => o.pricePaidInCents + sum, 0) /
-                  100,
+                user.orders.reduce(
+                  (sum, order) => sum + order.pricePaidInCents,
+                  0,
+                ) / 100,
               )}
             </TableCell>
+
             <TableCell className="text-center">
               <DropdownMenu>
                 <DropdownMenuTrigger>
                   <MoreVertical />
                   <span className="sr-only">Actions</span>
                 </DropdownMenuTrigger>
+
                 <DropdownMenuContent>
                   <DeleteDropDownItem id={user.id} />
                 </DropdownMenuContent>
