@@ -15,7 +15,6 @@ type OrderInformationProps = {
 };
 
 const dataFormatter = new Intl.DateTimeFormat("en", { dateStyle: "medium" });
-
 export function OrderInformation({
   order,
   product,
