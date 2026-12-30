@@ -8,8 +8,8 @@ import {
   Preview,
   Tailwind,
 } from "@react-email/components";
-
 import { OrderInformation } from "./components/OrderInformation";
+import React from "react";
 
 type OrderHistoryEmailProps = {
   orders: {
@@ -25,35 +25,6 @@ type OrderHistoryEmailProps = {
   }[];
 };
 
-export default function OrderHistoryEmail({ orders }: OrderHistoryEmailProps) {
-  return (
-    <Html>
-      <Head />
-      <Preview>Order History & Downloads</Preview>
-
-      <Tailwind>
-        <Body className="bg-white font-sans">
-          <Container className="mx-auto max-w-xl p-4">
-            <Heading className="text-2xl font-bold">Order History</Heading>
-
-            {orders.map((order, index) => (
-              <div key={order.id}>
-                <OrderInformation
-                  order={order}
-                  product={order.product}
-                  downloadVerificationId={order.downloadVerificationId}
-                />
-
-                {index < orders.length - 1 && <Hr />}
-              </div>
-            ))}
-          </Container>
-        </Body>
-      </Tailwind>
-    </Html>
-  );
-}
-
 OrderHistoryEmail.PreviewProps = {
   orders: [
     {
@@ -64,8 +35,7 @@ OrderHistoryEmail.PreviewProps = {
       product: {
         name: "Product name",
         description: "Some description",
-        imagePath:
-          "public/products/3fb536c9-4afb-489b-a665-1892da90a506-ariana.png",
+        imagePath: "/products/3505bd24-35ab-45f1-92b1-935231c2c85f-cat.png",
       },
     },
     {
@@ -75,10 +45,35 @@ OrderHistoryEmail.PreviewProps = {
       downloadVerificationId: "download-002",
       product: {
         name: "Product name 2",
-        description: "Some other description",
-        imagePath:
-          "/products/db3035a5-e762-41b0-996f-d54ec730bc9c-01-Course-Introduction.jpg",
+        description: "Some other desc",
+        imagePath: "/products/3505bd24-35ab-45f1-92b1-935231c2c85f-cat.png",
       },
     },
   ],
 } satisfies OrderHistoryEmailProps;
+
+export default function OrderHistoryEmail({ orders }: OrderHistoryEmailProps) {
+  return (
+    <Html>
+      <Preview>Order History & Downloads</Preview>
+      <Tailwind>
+        <Head />
+        <Body className="font-sans bg-white">
+          <Container className="max-w-xl">
+            <Heading>Order History</Heading>
+            {orders.map((order, index) => (
+              <React.Fragment key={order.id}>
+                <OrderInformation
+                  order={order}
+                  product={order.product}
+                  downloadVerificationId={order.downloadVerificationId}
+                />
+                {index < orders.length - 1 && <Hr />}
+              </React.Fragment>
+            ))}
+          </Container>
+        </Body>
+      </Tailwind>
+    </Html>
+  );
+}
