@@ -1,26 +1,25 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Product } from "@/app/generated/prisma/client";
+import { useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { addProduct, updateProduct } from "../../_actions/products";
+import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { formatCurrency } from "@/lib/formatters";
-import { useState } from "react";
-import { addProduct, updateProduct } from "../../_actions/products";
-import { useFormState, useFormStatus } from "react-dom";
-import type { Product } from "@/app/generated/prisma/client";
+import { Textarea } from "@/components/ui/textarea";
 import Image from "next/image";
+import { Button } from "@/components/ui/button";
 
 export function ProductForm({ product }: { product?: Product | null }) {
-  const [error, action] = useFormState(
+  const [error, action] = useActionState(
     product == null ? addProduct : updateProduct.bind(null, product.id),
     {},
   );
-
   const [priceInCents, setPriceInCents] = useState<number | undefined>(
     product?.priceInCents,
   );
-
   return (
     <form action={action} className="space-y-8">
       <div className="space-y-2">
@@ -35,7 +34,7 @@ export function ProductForm({ product }: { product?: Product | null }) {
         {error.name && <div className="text-destructive">{error.name}</div>}
       </div>
       <div className="space-y-2">
-        <Label htmlFor="priceInCents">Price In Cents</Label>
+        <Label htmlFor="priceInCents">Price In ccents</Label>
         <Input
           type="number"
           id="priceInCents"
