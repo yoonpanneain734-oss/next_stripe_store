@@ -19,7 +19,6 @@ export async function POST(req: NextRequest) {
     }
 
     const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
-
     if (!webhookSecret) {
       throw new Error("Missing Stripe webhook secret");
     }
@@ -33,7 +32,6 @@ export async function POST(req: NextRequest) {
     if (event.type !== "payment_intent.succeeded") {
       return new NextResponse("Event ignored", { status: 200 });
     }
-
     const paymentIntent = event.data.object;
     const productId = paymentIntent.metadata.productId;
     if (!productId) {
