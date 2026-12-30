@@ -1,4 +1,4 @@
-import { ProductCard, ProductCardSkelet } from "@/components/ui/ProductCard";
+import { ProductCard, ProductCardSkeleton } from "@/components/ui/ProductCard";
 import { Button } from "@/components/ui/button";
 import db from "@/app/db/db";
 import { cache } from "@/lib/cache";
@@ -63,9 +63,9 @@ function ProductGridSection({
         <Suspense
           fallback={
             <>
-              <ProductCardSkelet />
-              <ProductCardSkelet />
-              <ProductCardSkelet />
+              <ProductCardSkeleton />
+              <ProductCardSkeleton />
+              <ProductCardSkeleton />
             </>
           }
         >
@@ -81,7 +81,16 @@ async function ProductSuspense({
 }: {
   productsFetcher: () => Promise<Product[]>;
 }) {
-  return (await productsFetcher()).map((product) => (
+  const products = await productsFetcher();
+
+  console.log(
+    products.map((product) => ({
+      name: product.name,
+      imagePath: product.imagePath,
+    })),
+  );
+
+  return products.map((product) => (
     <ProductCard key={product.id} {...product} />
   ));
 }
