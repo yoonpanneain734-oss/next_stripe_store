@@ -1,4 +1,4 @@
-import { ProductCard, ProductCardSkelet } from "@/components/ui/ProductCard";
+import { ProductCard, ProductCardSkeleton } from "@/components/ui/ProductCard";
 import db from "@/app/db/db";
 import { cache } from "@/lib/cache";
 import { Suspense } from "react";
@@ -16,12 +16,12 @@ export default function ProductsPage() {
       <Suspense
         fallback={
           <>
-            <ProductCardSkelet />
-            <ProductCardSkelet />
-            <ProductCardSkelet />
-            <ProductCardSkelet />
-            <ProductCardSkelet />
-            <ProductCardSkelet />
+            <ProductCardSkeleton />
+            <ProductCardSkeleton />
+            <ProductCardSkeleton />
+            <ProductCardSkeleton />
+            <ProductCardSkeleton />
+            <ProductCardSkeleton />
           </>
         }
       >
