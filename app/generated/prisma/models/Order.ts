@@ -37,6 +37,7 @@ export type OrderSumAggregateOutputType = {
 export type OrderMinAggregateOutputType = {
   id: string | null
   pricePaidInCents: number | null
+  stripePaymentIntentId: string | null
   createdAt: Date | null
   updatedAt: Date | null
   userId: string | null
@@ -46,6 +47,7 @@ export type OrderMinAggregateOutputType = {
 export type OrderMaxAggregateOutputType = {
   id: string | null
   pricePaidInCents: number | null
+  stripePaymentIntentId: string | null
   createdAt: Date | null
   updatedAt: Date | null
   userId: string | null
@@ -55,6 +57,7 @@ export type OrderMaxAggregateOutputType = {
 export type OrderCountAggregateOutputType = {
   id: number
   pricePaidInCents: number
+  stripePaymentIntentId: number
   createdAt: number
   updatedAt: number
   userId: number
@@ -74,6 +77,7 @@ export type OrderSumAggregateInputType = {
 export type OrderMinAggregateInputType = {
   id?: true
   pricePaidInCents?: true
+  stripePaymentIntentId?: true
   createdAt?: true
   updatedAt?: true
   userId?: true
@@ -83,6 +87,7 @@ export type OrderMinAggregateInputType = {
 export type OrderMaxAggregateInputType = {
   id?: true
   pricePaidInCents?: true
+  stripePaymentIntentId?: true
   createdAt?: true
   updatedAt?: true
   userId?: true
@@ -92,6 +97,7 @@ export type OrderMaxAggregateInputType = {
 export type OrderCountAggregateInputType = {
   id?: true
   pricePaidInCents?: true
+  stripePaymentIntentId?: true
   createdAt?: true
   updatedAt?: true
   userId?: true
@@ -188,6 +194,7 @@ export type OrderGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type OrderGroupByOutputType = {
   id: string
   pricePaidInCents: number
+  stripePaymentIntentId: string | null
   createdAt: Date
   updatedAt: Date
   userId: string
@@ -220,6 +227,7 @@ export type OrderWhereInput = {
   NOT?: Prisma.OrderWhereInput | Prisma.OrderWhereInput[]
   id?: Prisma.StringFilter<"Order"> | string
   pricePaidInCents?: Prisma.IntFilter<"Order"> | number
+  stripePaymentIntentId?: Prisma.StringNullableFilter<"Order"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   userId?: Prisma.StringFilter<"Order"> | string
@@ -231,6 +239,7 @@ export type OrderWhereInput = {
 export type OrderOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   pricePaidInCents?: Prisma.SortOrder
+  stripePaymentIntentId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -241,6 +250,7 @@ export type OrderOrderByWithRelationInput = {
 
 export type OrderWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  stripePaymentIntentId?: string
   AND?: Prisma.OrderWhereInput | Prisma.OrderWhereInput[]
   OR?: Prisma.OrderWhereInput[]
   NOT?: Prisma.OrderWhereInput | Prisma.OrderWhereInput[]
@@ -251,11 +261,12 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   productId?: Prisma.StringFilter<"Order"> | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
-}, "id">
+}, "id" | "stripePaymentIntentId">
 
 export type OrderOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   pricePaidInCents?: Prisma.SortOrder
+  stripePaymentIntentId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -273,6 +284,7 @@ export type OrderScalarWhereWithAggregatesInput = {
   NOT?: Prisma.OrderScalarWhereWithAggregatesInput | Prisma.OrderScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Order"> | string
   pricePaidInCents?: Prisma.IntWithAggregatesFilter<"Order"> | number
+  stripePaymentIntentId?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
   userId?: Prisma.StringWithAggregatesFilter<"Order"> | string
@@ -282,6 +294,7 @@ export type OrderScalarWhereWithAggregatesInput = {
 export type OrderCreateInput = {
   id?: string
   pricePaidInCents: number
+  stripePaymentIntentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutOrdersInput
@@ -291,6 +304,7 @@ export type OrderCreateInput = {
 export type OrderUncheckedCreateInput = {
   id?: string
   pricePaidInCents: number
+  stripePaymentIntentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   userId: string
@@ -300,6 +314,7 @@ export type OrderUncheckedCreateInput = {
 export type OrderUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaidInCents?: Prisma.IntFieldUpdateOperationsInput | number
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutOrdersNestedInput
@@ -309,6 +324,7 @@ export type OrderUpdateInput = {
 export type OrderUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaidInCents?: Prisma.IntFieldUpdateOperationsInput | number
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -318,6 +334,7 @@ export type OrderUncheckedUpdateInput = {
 export type OrderCreateManyInput = {
   id?: string
   pricePaidInCents: number
+  stripePaymentIntentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   userId: string
@@ -327,6 +344,7 @@ export type OrderCreateManyInput = {
 export type OrderUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaidInCents?: Prisma.IntFieldUpdateOperationsInput | number
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -334,6 +352,7 @@ export type OrderUpdateManyMutationInput = {
 export type OrderUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaidInCents?: Prisma.IntFieldUpdateOperationsInput | number
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -353,6 +372,7 @@ export type OrderOrderByRelationAggregateInput = {
 export type OrderCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   pricePaidInCents?: Prisma.SortOrder
+  stripePaymentIntentId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -366,6 +386,7 @@ export type OrderAvgOrderByAggregateInput = {
 export type OrderMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   pricePaidInCents?: Prisma.SortOrder
+  stripePaymentIntentId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -375,6 +396,7 @@ export type OrderMaxOrderByAggregateInput = {
 export type OrderMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   pricePaidInCents?: Prisma.SortOrder
+  stripePaymentIntentId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -469,9 +491,14 @@ export type OrderUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
 }
 
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
 export type OrderCreateWithoutProductInput = {
   id?: string
   pricePaidInCents: number
+  stripePaymentIntentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutOrdersInput
@@ -480,6 +507,7 @@ export type OrderCreateWithoutProductInput = {
 export type OrderUncheckedCreateWithoutProductInput = {
   id?: string
   pricePaidInCents: number
+  stripePaymentIntentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   userId: string
@@ -516,6 +544,7 @@ export type OrderScalarWhereInput = {
   NOT?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
   id?: Prisma.StringFilter<"Order"> | string
   pricePaidInCents?: Prisma.IntFilter<"Order"> | number
+  stripePaymentIntentId?: Prisma.StringNullableFilter<"Order"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   userId?: Prisma.StringFilter<"Order"> | string
@@ -525,6 +554,7 @@ export type OrderScalarWhereInput = {
 export type OrderCreateWithoutUserInput = {
   id?: string
   pricePaidInCents: number
+  stripePaymentIntentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   product: Prisma.ProductCreateNestedOneWithoutOrdersInput
@@ -533,6 +563,7 @@ export type OrderCreateWithoutUserInput = {
 export type OrderUncheckedCreateWithoutUserInput = {
   id?: string
   pricePaidInCents: number
+  stripePaymentIntentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   productId: string
@@ -566,6 +597,7 @@ export type OrderUpdateManyWithWhereWithoutUserInput = {
 export type OrderCreateManyProductInput = {
   id?: string
   pricePaidInCents: number
+  stripePaymentIntentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   userId: string
@@ -574,6 +606,7 @@ export type OrderCreateManyProductInput = {
 export type OrderUpdateWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaidInCents?: Prisma.IntFieldUpdateOperationsInput | number
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutOrdersNestedInput
@@ -582,6 +615,7 @@ export type OrderUpdateWithoutProductInput = {
 export type OrderUncheckedUpdateWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaidInCents?: Prisma.IntFieldUpdateOperationsInput | number
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -590,6 +624,7 @@ export type OrderUncheckedUpdateWithoutProductInput = {
 export type OrderUncheckedUpdateManyWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaidInCents?: Prisma.IntFieldUpdateOperationsInput | number
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -598,6 +633,7 @@ export type OrderUncheckedUpdateManyWithoutProductInput = {
 export type OrderCreateManyUserInput = {
   id?: string
   pricePaidInCents: number
+  stripePaymentIntentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   productId: string
@@ -606,6 +642,7 @@ export type OrderCreateManyUserInput = {
 export type OrderUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaidInCents?: Prisma.IntFieldUpdateOperationsInput | number
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   product?: Prisma.ProductUpdateOneRequiredWithoutOrdersNestedInput
@@ -614,6 +651,7 @@ export type OrderUpdateWithoutUserInput = {
 export type OrderUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaidInCents?: Prisma.IntFieldUpdateOperationsInput | number
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   productId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -622,6 +660,7 @@ export type OrderUncheckedUpdateWithoutUserInput = {
 export type OrderUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaidInCents?: Prisma.IntFieldUpdateOperationsInput | number
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   productId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -632,6 +671,7 @@ export type OrderUncheckedUpdateManyWithoutUserInput = {
 export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   pricePaidInCents?: boolean
+  stripePaymentIntentId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   userId?: boolean
@@ -643,6 +683,7 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   pricePaidInCents?: boolean
+  stripePaymentIntentId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   userId?: boolean
@@ -654,6 +695,7 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   pricePaidInCents?: boolean
+  stripePaymentIntentId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   userId?: boolean
@@ -665,13 +707,14 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type OrderSelectScalar = {
   id?: boolean
   pricePaidInCents?: boolean
+  stripePaymentIntentId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   userId?: boolean
   productId?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "pricePaidInCents" | "createdAt" | "updatedAt" | "userId" | "productId", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "pricePaidInCents" | "stripePaymentIntentId" | "createdAt" | "updatedAt" | "userId" | "productId", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
@@ -694,6 +737,7 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     pricePaidInCents: number
+    stripePaymentIntentId: string | null
     createdAt: Date
     updatedAt: Date
     userId: string
@@ -1125,6 +1169,7 @@ export interface Prisma__OrderClient<T, Null = never, ExtArgs extends runtime.Ty
 export interface OrderFieldRefs {
   readonly id: Prisma.FieldRef<"Order", 'String'>
   readonly pricePaidInCents: Prisma.FieldRef<"Order", 'Int'>
+  readonly stripePaymentIntentId: Prisma.FieldRef<"Order", 'String'>
   readonly createdAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly userId: Prisma.FieldRef<"Order", 'String'>
